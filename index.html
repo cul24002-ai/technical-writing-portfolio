@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio of Anderson Cullen, a technical content writer and aspiring technical writer." />
+  <title>Anderson Cullen — Technical Content Writer</title>
+  <style>
+    :root {
+      --black: #000000;
+      --ink: #efefe6;
+      --muted: #9b9b94;
+      --line: rgba(239,239,230,.16);
+      --glaucous: #7389ae;
+      --copper: #917f50;
+      --evergreen: #243119;
+      --panel: #0b0b0a;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--black);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .shell { width: min(calc(100% - 40px), var(--max)); margin: 0 auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(0,0,0,.78);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .mark { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .navlinks { display: flex; gap: 24px; color: var(--muted); font-size: 13px; }
+    .navlinks a:hover { color: var(--ink); }
+    .nav-cta { border: 1px solid var(--ink); padding: 9px 14px; border-radius: 999px; font-size: 12px; }
+
+    main { overflow: hidden; }
+    .hero { min-height: 88vh; display: grid; align-items: end; padding: 110px 0 78px; position: relative; }
+    .hero::before {
+      content: ""; position: absolute; width: 540px; height: 540px; right: -170px; top: 70px;
+      background: radial-gradient(circle, rgba(115,137,174,.38), transparent 68%); filter: blur(8px); pointer-events: none;
+    }
+    .eyebrow { color: var(--copper); font-size: 12px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 22px; }
+    h1 { max-width: 900px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(4.6rem, 13vw, 10.5rem); font-weight: 400; line-height: .88; letter-spacing: -.075em; }
+    .hero-copy { max-width: 610px; margin: 34px 0 0; color: #c7c7c0; font-size: clamp(1.05rem, 2vw, 1.35rem); }
+    .hero-bottom { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-top: 75px; }
+    .availability { color: var(--muted); font-size: 13px; }
+    .availability span { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--glaucous); margin-right: 8px; box-shadow: 0 0 16px var(--glaucous); }
+    .scroll-note { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+
+    section { padding: 110px 0; border-top: 1px solid var(--line); }
+    .section-heading { display: grid; grid-template-columns: 1fr 2fr; gap: 28px; margin-bottom: 52px; }
+    .section-number { color: var(--copper); font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+    h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(2.8rem, 7vw, 6.5rem); line-height: .95; letter-spacing: -.06em; }
+    .intro { max-width: 650px; color: #c6c6be; font-size: 1.1rem; }
+
+    .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 80px; }
+    .about-grid p { font-size: clamp(1.4rem, 3vw, 2.4rem); line-height: 1.08; letter-spacing: -.04em; margin: 0; }
+    .facts { border-top: 1px solid var(--line); }
+    .fact { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .fact span:first-child { color: var(--muted); }
+
+    .work-list { border-top: 1px solid var(--line); }
+    .work-card { display: grid; grid-template-columns: 90px 1fr 170px; gap: 28px; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--line); transition: padding .25s, background .25s; }
+    .work-card:hover { padding-left: 16px; padding-right: 16px; background: var(--panel); }
+    .work-index { color: var(--copper); font-family: Georgia, serif; font-size: 1.3rem; }
+    .work-card h3 { margin: 0 0 7px; font-size: 1.2rem; font-weight: 500; }
+    .work-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .work-tag { justify-self: end; color: var(--glaucous); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; max-width: 800px; }
+    .chip { border: 1px solid var(--line); color: #d7d7cf; padding: 11px 14px; border-radius: 999px; font-size: 13px; }
+    .resume-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 0; border-top: 1px solid var(--line); }
+    .resume-row:last-child { border-bottom: 1px solid var(--line); }
+    .resume-row strong { font-weight: 500; }
+    .resume-row small { color: var(--muted); display: block; margin-top: 5px; }
+
+    .playground { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .play-card { min-height: 230px; border: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, rgba(115,137,174,.18), rgba(36,49,25,.08)); }
+    .play-card:nth-child(2) { background: linear-gradient(135deg, rgba(145,127,80,.24), rgba(0,0,0,.1)); }
+    .play-card:nth-child(3) { background: linear-gradient(135deg, rgba(239,239,230,.14), rgba(115,137,174,.08)); }
+    .play-card span { color: var(--muted); font-size: 12px; }
+    .play-card h3 { margin: 0; font-family: Georgia, serif; font-size: 2rem; font-weight: 400; }
+
+    .contact { min-height: 68vh; display: flex; flex-direction: column; justify-content: space-between; }
+    .contact h2 { max-width: 850px; }
+    .contact-line { display: flex; justify-content: space-between; align-items: end; gap: 30px; padding-top: 60px; }
+    .email { font-size: clamp(1.3rem, 3vw, 2.4rem); border-bottom: 1px solid var(--glaucous); }
+    .socials { display: flex; gap: 20px; color: var(--muted); font-size: 13px; }
+    footer { padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; }
+
+    @media (max-width: 700px) {
+      .shell { width: min(calc(100% - 28px), var(--max)); }
+      nav { height: 62px; }
+      .navlinks { display: none; }
+      .hero { min-height: 78vh; padding-top: 90px; }
+      h1 { font-size: clamp(4rem, 20vw, 7rem); }
+      .hero-bottom, .contact-line { align-items: start; flex-direction: column; }
+      .section-heading, .about-grid { grid-template-columns: 1fr; gap: 22px; }
+      .work-card { grid-template-columns: 42px 1fr; gap: 14px; }
+      .work-tag { grid-column: 2; justify-self: start; }
+      .playground { grid-template-columns: 1fr; }
+      .play-card { min-height: 180px; }
+      footer { gap: 10px; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell">
+      <nav aria-label="Primary navigation">
+        <a class="mark" href="#top">AC / 01</a>
+        <div class="navlinks">
+          <a href="#about">About</a><a href="#work">Work</a><a href="#playground">Playground</a><a href="#resume">Resume</a>
+        </div>
+        <a class="nav-cta" href="#contact">Get in touch ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div>
+        <div class="eyebrow">Technical content writer / aspiring technical writer</div>
+        <h1>Anderson<br />Cullen.</h1>
+        <p class="hero-copy">I turn complex systems, processes, and ideas into documentation people can actually use.</p>
+        <div class="hero-bottom">
+          <div class="availability"><span></span>Open to technical writing opportunities</div>
+          <div class="scroll-note">Scroll to explore ↓</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="shell">
+        <div class="section-heading"><div class="section-number">01 / ABOUT</div><p class="intro">A humanities-trained writer building a career at the intersection of language, systems, and useful information.</p></div>
+        <div class="about-grid">
+          <p>My work bridges software and people: organizing complex information, clarifying workflows, and making technical content feel human.</p>
+          <div class="facts">
+            <div class="fact"><span>Based in</span><span>Rexburg, Idaho</span></div>
+            <div class="fact"><span>Education</span><span>BA English, BYU–Idaho</span></div>
+            <div class="fact"><span>Graduation</span><span>April 2028</span></div>
+            <div class="fact"><span>GPA</span><span>3.969</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="shell">
+        <div class="section-heading"><div class="section-number">02 / SELECTED WORK</div><p class="intro">Case studies will live here. Replace these cards with your strongest technical writing, content architecture, and documentation projects.</p></div>
+        <div class="work-list">
+          <a class="work-card" href="#contact"><div class="work-index">01</div><div><h3>Project placeholder</h3><p>Add a technical writing case study, process, or documentation sample.</p></div><div class="work-tag">Case study ↗</div></a>
+          <a class="work-card" href="#contact"><div class="work-index">02</div><div><h3>Project placeholder</h3><p>Add a content audit, information architecture, or workflow project.</p></div><div class="work-tag">Case study ↗</div></a>
+          <a class="work-card" href="#contact"><div class="work-index">03</div><div><h3>Project placeholder</h3><p>Add a writing sample, research project, or collaborative deliverable.</p></div><div class="work-tag">Case study ↗</div></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="resume">
+      <div class="shell">
+        <div class="section-heading"><div class="section-number">03 / CAPABILITIES</div><p class="intro">A practical toolkit for turning scattered knowledge into clear, reliable, and accessible content.</p></div>
+        <div class="skills"><span class="chip">Technical writing</span><span class="chip">Documentation</span><span class="chip">Content governance</span><span class="chip">Content auditing</span><span class="chip">Information architecture</span><span class="chip">Copyediting & QA</span><span class="chip">Accessibility</span><span class="chip">Knowledge management</span><span class="chip">Git / GitHub / Markdown</span><span class="chip">Google Workspace</span><span class="chip">Microsoft Office</span><span class="chip">AI-assisted workflows</span></div>
+        <div style="margin-top: 65px">
+          <div class="resume-row"><div><strong>Technical Copywriter — BYU–Idaho University Communications</strong><small>April 2026 — Present · Rexburg, ID</small></div><span class="work-tag">Experience</span></div>
+          <div class="resume-row"><div><strong>Teaching Assistant — BYU–Idaho</strong><small>September 2025 — December 2025 · Political Theory</small></div><span class="work-tag">Experience</span></div>
+          <div class="resume-row"><div><strong>Bachelor of Arts in English — BYU–Idaho</strong><small>Expected April 2028 · GPA 3.969</small></div><span class="work-tag">Education</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="playground">
+      <div class="shell">
+        <div class="section-heading"><div class="section-number">04 / PLAYGROUND</div><p class="intro">A looser space for the work that does not fit neatly into a résumé.</p></div>
+        <div class="playground">
+          <a class="play-card" href="#contact"><span>01 / VISUAL</span><h3>Paintings</h3><span>Add images here ↗</span></a>
+          <a class="play-card" href="#contact"><span>02 / WRITING</span><h3>Essays</h3><span>Add essays here ↗</span></a>
+          <a class="play-card" href="#contact"><span>03 / EXPERIMENTS</span><h3>Other work</h3><span>Add anything else here ↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="shell">
+        <div class="section-number">05 / CONTACT</div>
+        <h2>Let’s make complex things clearer.</h2>
+        <div class="contact-line"><a class="email" href="mailto:andersonbcullen3@gmail.com">andersonbcullen3@gmail.com</a><div class="socials"><a href="https://www.linkedin.com/in/andercullen" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="#">GitHub ↗</a></div></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="shell"><footer><span>© 2026 Anderson Cullen</span><span>Built for clarity.</span></footer></div>
+</body>
+</html>
