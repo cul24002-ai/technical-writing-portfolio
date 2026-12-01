@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="Anderson Cullen’s technical writing portfolio. Explore his training manual for university copywriters, read writing samples, and download his résumé.">
+  <meta name="description" content="Anderson Cullen’s technical writing portfolio. Explore a training manual for university copywriters, a student-facing engineering blog, and selected writing samples.">
   <title>Anderson Cullen — Technical Content Writer</title>
 
   <style>
@@ -194,6 +194,10 @@
       gap: 2rem;
     }
 
+    .work-list > article + article {
+      margin-top: clamp(3rem, 6vw, 5rem);
+    }
+
     .case-details {
       margin-top: 1.3rem;
       border-block: 1px solid var(--line);
@@ -256,7 +260,6 @@
     }
 
     .play-card p { margin-bottom: 1.25rem; }
-
     footer { border-top: 1px solid var(--line); }
 
     @media (max-width: 700px) {
@@ -349,9 +352,12 @@
       <div class="shell grid">
         <h2 class="label" id="work-heading">Selected work</h2>
 
-        <div>
-          <article id="ai-training-case-study">
-            <h3 class="title">AI Training for Copywriters</h3>
+        <div class="work-list">
+
+          <!-- Case study: AI training manual -->
+
+          <article id="ai-training-case-study" aria-labelledby="manual-title">
+            <h3 class="title" id="manual-title">AI Training for Copywriters</h3>
 
             <p class="lead">
               My team uses three Gemini tools I built for research, audience
@@ -366,8 +372,8 @@
 
             <details class="case-details">
               <summary>
-                <span class="case-read">Read the case study</span>
-                <span class="case-close">Close the case study</span>
+                <span class="case-read">Read the manual case study</span>
+                <span class="case-close">Close the manual case study</span>
               </summary>
 
               <h4>The brief</h4>
@@ -558,6 +564,72 @@
             </details>
           </article>
 
+          <!-- Case study: University Major Discovery blog -->
+
+          <article id="future-of-combustion-engines" aria-labelledby="engines-title">
+            <h3 class="title" id="engines-title">Future of Combustion Engines</h3>
+
+            <p class="lead">
+              If cars are going electric, what is there left to study about
+              combustion engines? I used that question to introduce students
+              exploring university majors to the engineering behind hybrid
+              vehicles, engine efficiency, and alternative fuels.
+            </p>
+
+            <p class="meta">University Major Discovery · Student-facing blog · Writer</p>
+
+            <details class="case-details">
+              <summary>
+                <span class="case-read">Read the blog case study</span>
+                <span class="case-close">Close the blog case study</span>
+              </summary>
+
+              <h4>Writing for a student exploring a major</h4>
+              <p>
+                Readers could recognize the debate over electric vehicles
+                without knowing how an engine works. I started with that
+                familiar debate, then narrowed the discussion to choices an
+                engineer can make. Can an electric motor share the work? How
+                much of the fuel’s energy becomes useful motion? What changes
+                when the fuel itself changes?
+              </p>
+
+              <h4>Turning a technical term into a sequence</h4>
+              <p>
+                One challenge was explaining reactivity-controlled compression
+                ignition to someone encountering the term for the first time.
+                I named two familiar fuels and described when each enters the
+                engine. The words “early” and “later” give the reader a sequence
+                to picture. That sequence gives the acronym RCCI something
+                concrete to refer back to.
+              </p>
+
+              <p class="meta">
+                From “The Thermal Breakthrough” · ICE means internal combustion engine
+              </p>
+
+              <blockquote>
+                <p>
+                  Reactivity-Controlled Compression Ignition (RCCI) is an ICE
+                  mode that uses two types of fuel for combustion. A less
+                  reactive fuel, such as gasoline, is added early and mixed
+                  with air. A more reactive fuel, such as diesel, is injected
+                  later.
+                </p>
+              </blockquote>
+
+              <h4>How the article fits the page</h4>
+              <p>
+                The blog moves from a whole vehicle in “Hybrid Engines” to
+                events inside a cylinder in “The Thermal Breakthrough.” The
+                final section, “Eco-Friendly Fuels,” widens the view again to
+                hydrogen, synthetic fuels, and biofuels. A student can follow
+                one question about cars into several areas of study, from
+                mechanical design to fuel chemistry.
+              </p>
+            </details>
+          </article>
+
           <!-- Add the next completed case study here. -->
         </div>
       </div>
@@ -703,7 +775,7 @@
   </footer>
 
   <script>
-    // Downloads use ordinary PDF links. Only the print button needs JavaScript.
+    // The PDF downloads are direct links. Only résumé printing needs JavaScript.
     const printButton = document.getElementById('print-resume');
     printButton.hidden = false;
 
