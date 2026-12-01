@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="Anderson Cullen’s technical writing portfolio. Explore a training manual for university copywriters, try three editorial tools, and download his résumé.">
+  <meta name="description" content="Anderson Cullen’s technical writing portfolio. Explore his training manual for university copywriters, read writing samples, and download his résumé.">
   <title>Anderson Cullen — Technical Content Writer</title>
 
   <style>
     :root {
       color-scheme: dark;
+      --black: #000000;
       --ink: #efefe6;
       --body: #cacac2;
       --muted: #a5a59d;
@@ -28,9 +29,9 @@
 
     body {
       margin: 0;
-      background: #000;
+      background: var(--black);
       color: var(--ink);
-      font: 1rem/1.6 system-ui, sans-serif;
+      font: 1rem/1.65 system-ui, sans-serif;
     }
 
     .shell {
@@ -51,13 +52,15 @@
       outline-offset: 4px;
     }
 
+    [hidden] { display: none !important; }
+
     .skip {
       position: absolute;
       top: -6rem;
       left: 1rem;
       z-index: 3;
-      padding: .6rem;
-      background: #000;
+      padding: .6rem 1rem;
+      background: var(--black);
     }
 
     .skip:focus { top: .5rem; }
@@ -66,8 +69,9 @@
       position: sticky;
       top: 0;
       z-index: 2;
-      background: #080909f5;
       border-bottom: 1px solid var(--line);
+      background: rgb(0 0 0 / 92%);
+      backdrop-filter: blur(14px);
     }
 
     nav, .links, .actions, footer {
@@ -91,8 +95,8 @@
     }
 
     .links, footer {
-      font-size: .94rem;
       color: var(--muted);
+      font-size: .94rem;
     }
 
     .hero {
@@ -101,7 +105,7 @@
         radial-gradient(ellipse at 96% 100%, var(--green), transparent 31%);
     }
 
-    .hero .shell { padding-block: clamp(3rem, 8vw, 7rem); }
+    .hero .shell { padding-block: clamp(3.5rem, 9vw, 8rem); }
 
     .label {
       margin: 0 0 1.2rem;
@@ -112,7 +116,8 @@
     }
 
     h1, .title {
-      font-family: Georgia, serif;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
       font-weight: 400;
       letter-spacing: -.055em;
     }
@@ -134,18 +139,30 @@
       line-height: 1.3;
     }
 
+    h4 { font-size: 1.15rem; }
+
     p, li {
       max-width: 70ch;
       color: var(--body);
     }
 
     p { margin: .6rem 0 1rem; }
+    ul, ol { padding-left: 1.4rem; }
+    li + li { margin-top: .65rem; }
+    li strong { color: var(--ink); }
 
     .lead {
       max-width: 52ch;
       margin-block: 1.3rem;
       font-size: clamp(1.08rem, 2vw, 1.32rem);
     }
+
+    .meta {
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .actions { margin-top: 1.3rem; }
 
     .button {
       display: inline-block;
@@ -161,7 +178,7 @@
 
     .button:hover, .primary {
       background: var(--ink);
-      color: #000;
+      color: var(--black);
     }
 
     .primary:hover { background: #d1d9e6; }
@@ -177,12 +194,7 @@
       gap: 2rem;
     }
 
-    .meta {
-      color: var(--muted);
-      font-size: .94rem;
-    }
-
-    details {
+    .case-details {
       margin-top: 1.3rem;
       border-block: 1px solid var(--line);
     }
@@ -194,9 +206,12 @@
     }
 
     summary:hover { color: #b3c5df; }
-    details[open] { padding-bottom: 1.4rem; }
-    .close, details[open] > summary .read { display: none; }
-    details[open] > summary .close { display: inline; }
+    .case-details[open] { padding-bottom: 1.4rem; }
+
+    .case-close,
+    .case-details[open] > summary .case-read { display: none; }
+
+    .case-details[open] > summary .case-close { display: inline; }
 
     blockquote {
       margin: .6rem 0 1.5rem;
@@ -206,11 +221,43 @@
     }
 
     blockquote p { color: var(--ink); }
-    ul { padding-left: 1.3rem; }
-    li + li { margin-top: .5rem; }
-    .actions { margin-top: 1.3rem; }
+
+    .playground {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .play-card {
+      padding: 0 1.25rem;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, #7389ae29, #090a09);
+    }
+
+    .play-card:nth-child(2) {
+      background: linear-gradient(135deg, #917f5038, #090a09);
+    }
+
+    .play-card:nth-child(3) {
+      background: linear-gradient(135deg, #243119aa, #090a09);
+    }
+
+    .play-card summary {
+      min-height: 10rem;
+      padding-block: 1.25rem;
+    }
+
+    .play-title {
+      display: block;
+      margin-top: 2rem;
+      font: 2rem/1.15 Georgia, serif;
+    }
+
+    .play-card p { margin-bottom: 1.25rem; }
+
     footer { border-top: 1px solid var(--line); }
-    [hidden] { display: none !important; }
 
     @media (max-width: 700px) {
       header { position: static; }
@@ -218,7 +265,11 @@
       nav { align-items: baseline; }
       .links { gap: .35rem 1rem; }
       .links a { padding-block: .3rem; }
-      .grid { grid-template-columns: 1fr; gap: .2rem; }
+
+      .grid, .playground { grid-template-columns: 1fr; }
+      .grid { gap: .2rem; }
+      .play-card summary { min-height: 8rem; }
+      .play-title { margin-top: 1rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -245,7 +296,8 @@
       .print-resume #resume .grid { display: block; width: 100%; }
 
       .print-resume #resume p,
-      .print-resume #resume li {
+      .print-resume #resume li,
+      .print-resume #resume .title {
         color: black;
         max-width: none;
       }
@@ -270,7 +322,7 @@
         <a href="#about">About</a>
         <a href="#resume">Résumé</a>
         <a href="#contact">Contact</a>
-        <!-- Add the Playground link when the first piece is ready. -->
+        <a href="#playground">Playground</a>
       </div>
     </nav>
   </header>
@@ -297,138 +349,217 @@
       <div class="shell grid">
         <h2 class="label" id="work-heading">Selected work</h2>
 
-        <article id="ai-training-case-study">
-          <h3 class="title">AI Training for Copywriters</h3>
+        <div>
+          <article id="ai-training-case-study">
+            <h3 class="title">AI Training for Copywriters</h3>
 
-          <p class="lead">
-            My team uses three Gemini tools I built for research, audience
-            review, and style checks. I wrote the accompanying 88-page manual.
-            My content has been reviewed, and I’m handing it to the team that
-            will turn it into training modules.
-          </p>
-
-          <p class="meta">
-            BYU–Idaho University Communications · Technical Copywriter
-          </p>
-
-          <details>
-            <summary>
-              <span class="read">Read the case study</span>
-              <span class="close">Close the case study</span>
-            </summary>
-
-            <h4>The assignment</h4>
-            <p>
-              I started with an eight-point outline, a presentation on prompt
-              engineering, and a set of takeaways. A copywriter facing a deadline
-              needed answers to two practical questions. Which part of this
-              assignment could a tool help with? What would I still need to
-              check myself?
+            <p class="lead">
+              My team uses three Gemini tools I built for research, audience
+              review, and style checks. I wrote the accompanying 88-page manual.
+              My content has been reviewed, and I’m handing it to the team that
+              will turn it into training modules.
             </p>
 
-            <h4>Why the newsletter comes before the prompt</h4>
-            <p>
-              I introduced problem decomposition through a campus newsletter.
-              The assignment sounds simple until the writer has to make an
-              invitation work for a multicultural audience and follow the
-              university style guide. A grammar check can flag a sentence. It
-              takes research to judge whether a phrase will make sense to its
-              readers.
-            </p>
-            <p>
-              I put that decision before the lesson on prompting. Once writers
-              can name the task and the evidence they need, they can give a tool
-              a specific job and judge whether its answer helps. Worked examples
-              then show how a prompt changes as the writer adds a goal, format,
-              style, role, context, and examples.
+            <p class="meta">
+              BYU–Idaho University Communications · Technical Copywriter
             </p>
 
-            <div id="writing-sample">
-              <h4>From the manual</h4>
-              <p class="meta">
-                Anderson Cullen · AI Training for Copywriters · Selected passages
+            <details class="case-details">
+              <summary>
+                <span class="case-read">Read the case study</span>
+                <span class="case-close">Close the case study</span>
+              </summary>
+
+              <h4>The brief</h4>
+              <p>
+                The assignment began with an eight-point outline, a
+                prompt-engineering presentation, and a key-takeaways document.
+                I expanded those materials into a training manual explaining
+                how generative AI could support the university’s copywriting
+                process.
+              </p>
+              <p>
+                The documentation needed to connect technical concepts with
+                everyday writing decisions. When should a copywriter use AI?
+                What context does the tool need? How should the writer evaluate
+                its output, and which decisions remain the writer’s responsibility?
               </p>
 
-              <p><strong>Defining problem decomposition, page 24</strong></p>
-              <blockquote>
-                <p>
-                  Problem decomposition is the process of dividing a task into
-                  multiple smaller, manageable steps. Decomposition makes
-                  challenging tasks easier, allowing each step to be understood,
-                  tested, and solved individually.
+              <h4>Building the learning path</h4>
+              <p>
+                I organized the manual into five main sections. The first three
+                give writers the background to decide whether a tool is
+                appropriate. The final two walk them through using it on a
+                writing assignment.
+              </p>
+
+              <ol>
+                <li>
+                  <strong>Copywriting in the Age of AI.</strong>
+                  Introduces generative AI through decisions university
+                  copywriters face. A model can suggest wording or research
+                  leads, but its output can contain bias, unsupported claims,
+                  or fabricated sources. The writer remains responsible for
+                  what reaches the reader.
+                </li>
+                <li>
+                  <strong>The Basic Features of AI.</strong>
+                  Explains features writers encounter in their tools, including
+                  file uploads, search, and reusable assistants. Writers learn
+                  how to choose a feature based on what their assignment requires.
+                </li>
+                <li>
+                  <strong>Personal Accountability &amp; AI.</strong>
+                  Covers data privacy, attribution, copyright, and research
+                  integrity. It asks writers to consider what information they
+                  can share with a tool and what evidence they need before
+                  using a claim in university copy.
+                </li>
+                <li>
+                  <strong>AI Prompt Engineering for Copywriters.</strong>
+                  Starts with problem decomposition, then introduces prompt
+                  design and iterative refinement. Worked examples show how a
+                  broad request becomes a specific instruction as the writer
+                  defines the goal, format, style, role, context, and examples.
+                </li>
+                <li>
+                  <strong>How to Find, Challenge, and Inspect With AI.</strong>
+                  Connects the earlier lessons to three recurring editorial
+                  tasks: finding potential sources, challenging assumptions
+                  about an audience, and inspecting copy against a style
+                  reference. Each workflow has a corresponding Gemini tool.
+                </li>
+              </ol>
+
+              <p>
+                The 88-page manual also includes platform guides for ChatGPT
+                Edu, Google Gemini, and Microsoft Copilot, along with tool
+                instructions and references. Writers can return to those guides
+                when they need help with a particular platform or workflow.
+              </p>
+
+              <h4>Making guidance actionable</h4>
+              <p>
+                I used a campus newsletter invitation to teach problem
+                decomposition. The writer has been asked to make the invitation
+                welcoming to a multicultural audience while following the
+                university style guide. “Revise the newsletter” sounds like one
+                task. In practice, the writer needs to research unfamiliar
+                terms, consider what readers may already know, revise the
+                invitation, and check the result against the guide.
+              </p>
+              <p>
+                I placed that example before the lesson on prompting. Once the
+                writer identifies which decision needs support, they can give a
+                tool a specific job and decide how to evaluate its answer.
+              </p>
+
+              <ul>
+                <li>
+                  <strong>Find.</strong> Locate potential sources. The copywriter
+                  opens each source, reads it in context, and decides what it
+                  supports.
+                </li>
+                <li>
+                  <strong>Challenge.</strong> Examine where a particular reader
+                  might find the invitation confusing or unconvincing. The
+                  copywriter decides which concerns warrant a revision or a
+                  conversation with readers.
+                </li>
+                <li>
+                  <strong>Inspect.</strong> Flag wording that may conflict with
+                  the university style guide. The copywriter checks the cited
+                  guidance before making an edit.
+                </li>
+              </ul>
+
+              <div id="writing-sample">
+                <h4>From the manual</h4>
+                <p class="meta">
+                  Anderson Cullen · AI Training for Copywriters · Selected passages
                 </p>
-              </blockquote>
 
-              <p><strong>Applying it to the newsletter, page 25</strong></p>
-              <blockquote>
-                <p>
-                  The copywriter begins to define the requirements for each
-                  component while also developing a stricter standard. Writing
-                  for a multicultural audience will first require research, then
-                  testing and revising the language for readability and
-                  inclusiveness. After copyediting, the newsletter should be
-                  completely polished, adhering to the BYU-Idaho writing style
-                  guide. The copywriter notices that BYU-Idaho's writing style
-                  guide may clash with some inclusive language practices and
-                  create unintended confusion.
-                </p>
-              </blockquote>
+                <p><strong>Defining problem decomposition, page 24</strong></p>
+                <blockquote>
+                  <p>
+                    Problem decomposition is the process of dividing a task into
+                    multiple smaller, manageable steps. Decomposition makes
+                    challenging tasks easier, allowing each step to be understood,
+                    tested, and solved individually.
+                  </p>
+                </blockquote>
 
-              <p><strong>Explaining how Jaques uses a reader persona, page 59</strong></p>
-              <blockquote>
-                <p>
-                  Why it works: Jaques treats the persona as an analytical lens
-                  rather than an objective authority or substitute for real
-                  audience research. It bases its feedback on the submitted copy
-                  and context, describes audience reactions as possibilities
-                  rather than facts, and does not rewrite the copy or make
-                  decisions for the copywriter. This allows copywriters to test
-                  their assumptions while keeping revision and final judgment
-                  in human hands.
-                </p>
-              </blockquote>
+                <p><strong>Applying it to the newsletter, page 25</strong></p>
+                <blockquote>
+                  <p>
+                    The copywriter begins to define the requirements for each
+                    component while also developing a stricter standard. Writing
+                    for a multicultural audience will first require research, then
+                    testing and revising the language for readability and
+                    inclusiveness. After copyediting, the newsletter should be
+                    completely polished, adhering to the BYU-Idaho writing style
+                    guide. The copywriter notices that BYU-Idaho's writing style
+                    guide may clash with some inclusive language practices and
+                    create unintended confusion.
+                  </p>
+                </blockquote>
 
-              <a href="./anderson-cullen-writing-sample.pdf" download>
-                Download the manual excerpts (PDF)
-              </a>
-            </div>
+                <p><strong>Explaining how Jaques uses a reader persona, page 59</strong></p>
+                <blockquote>
+                  <p>
+                    Why it works: Jaques treats the persona as an analytical lens
+                    rather than an objective authority or substitute for real
+                    audience research. It bases its feedback on the submitted copy
+                    and context, describes audience reactions as possibilities
+                    rather than facts, and does not rewrite the copy or make
+                    decisions for the copywriter. This allows copywriters to test
+                    their assumptions while keeping revision and final judgment
+                    in human hands.
+                  </p>
+                </blockquote>
 
-            <h4>The tools my team uses</h4>
-            <ul>
-              <li>
-                <a href="https://gemini.google.com/gem/1Rm7JIgKxiOFT2zromEYp-HLsHMxdLjp5?usp=sharing"
-                   target="_blank" rel="noopener noreferrer">Fishing Pole</a>
-                finds potential sources. The writer opens each source, checks
-                what it supports, and decides whether to cite it.
-              </li>
-              <li>
-                <a href="https://gemini.google.com/gem/1U3yGMRS5xIPNgCj0l4QQbDNInxRbp80L?usp=sharing"
-                   target="_blank" rel="noopener noreferrer">Jaques</a>
-                flags places where a specified reader might get confused or lose
-                trust. The writer decides which concerns merit revision or
-                testing with readers.
-              </li>
-              <li>
-                <a href="https://gemini.google.com/gem/1nXHF-i9BIhEiTMa2f3ebwOtGDLsfnsit?usp=sharing"
-                   target="_blank" rel="noopener noreferrer">Quibbler</a>
-                checks copy against a supplied university style reference. The
-                writer checks each finding against the guidance before editing.
-              </li>
-            </ul>
+                <a href="./anderson-cullen-writing-sample.pdf" download>
+                  Download the manual excerpts (PDF)
+                </a>
+              </div>
 
-            <h4>What I handed off</h4>
-            <p>
-              I delivered the manual, the three tools, and a handoff report.
-              The manual moves from AI capabilities and editorial accountability
-              to prompt design and the three workflows. It also includes
-              platform guides for ChatGPT Edu, Google Gemini, and Microsoft
-              Copilot. The report maps the material and identifies the
-              production work ahead for the module team.
-            </p>
-          </details>
-        </article>
+              <h4>The tools my team uses</h4>
+              <ul>
+                <li>
+                  <a href="https://gemini.google.com/gem/1Rm7JIgKxiOFT2zromEYp-HLsHMxdLjp5?usp=sharing"
+                     target="_blank" rel="noopener noreferrer">Fishing Pole</a>
+                  finds potential sources. The writer opens each source, checks
+                  what it supports, and decides whether to cite it.
+                </li>
+                <li>
+                  <a href="https://gemini.google.com/gem/1U3yGMRS5xIPNgCj0l4QQbDNInxRbp80L?usp=sharing"
+                     target="_blank" rel="noopener noreferrer">Jaques</a>
+                  flags places where a specified reader might get confused or
+                  lose trust. The writer decides which concerns merit revision
+                  or testing with readers.
+                </li>
+                <li>
+                  <a href="https://gemini.google.com/gem/1nXHF-i9BIhEiTMa2f3ebwOtGDLsfnsit?usp=sharing"
+                     target="_blank" rel="noopener noreferrer">Quibbler</a>
+                  checks copy against a supplied university style reference. The
+                  writer checks each finding against the guidance before editing.
+                </li>
+              </ul>
 
-        <!-- Add the next completed case study here. -->
+              <h4>Handoff and outcome</h4>
+              <p>
+                My final deliverables were the manual, the three tools, and a
+                project handoff report. The report maps the material and
+                identifies the production work ahead for the team developing
+                the training modules. My research and writing have completed
+                review, and the copywriting team already uses the tools in its
+                editorial work.
+              </p>
+            </details>
+          </article>
+
+          <!-- Add the next completed case study here. -->
+        </div>
       </div>
     </section>
 
@@ -444,7 +575,8 @@
             I work with subject-matter experts to answer the questions students
             bring to our website.
           </p>
-          <!-- A portrait can go here when ready. -->
+
+          <!-- Add your portrait here when ready. -->
         </div>
       </div>
     </section>
@@ -453,54 +585,52 @@
       <div class="shell grid">
         <h2 class="label" id="resume-heading">Résumé</h2>
 
-        <div>
-          <div id="resume-document">
-            <h3 class="title">Anderson B. Cullen</h3>
-            <p>
-              Technical Content Writer · Rexburg, Idaho<br>
-              <a href="mailto:andersonbcullen3@gmail.com">andersonbcullen3@gmail.com</a> ·
-              <a href="https://www.linkedin.com/in/andercullen">linkedin.com/in/andercullen</a>
-            </p>
+        <div id="resume-document">
+          <h3 class="title">Anderson B. Cullen</h3>
+          <p>
+            Technical Content Writer · Rexburg, Idaho<br>
+            <a href="mailto:andersonbcullen3@gmail.com">andersonbcullen3@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/andercullen">linkedin.com/in/andercullen</a>
+          </p>
 
-            <div class="actions">
-              <a class="button" href="./anderson-cullen-resume.pdf" download>
-                Download résumé (PDF)
-              </a>
-              <button hidden class="button" type="button" id="print-resume">
-                Print web résumé
-              </button>
-            </div>
-
-            <h4>Technical Copywriter · BYU–Idaho University Communications</h4>
-            <p class="meta">April 2026–present</p>
-            <ul>
-              <li>Wrote an 88-page AI training manual and built three Gemini tools used by the copywriting team.</li>
-              <li>Audited and copyedited 40+ resource articles, identifying information gaps and recommending navigation changes.</li>
-              <li>Researched and wrote 80+ academic web pages for student onboarding and career planning.</li>
-              <li>Applied accessibility and quality standards across 300+ web assets.</li>
-            </ul>
-
-            <h4>Teaching Assistant · BYU–Idaho, Political Theory</h4>
-            <p class="meta">September–December 2025</p>
-            <ul>
-              <li>Led weekly study groups for 20+ students and evaluated 60+ essays for clarity, structure, and argument.</li>
-              <li>Reviewed course materials for accessibility, consistency, and organization.</li>
-            </ul>
-
-            <h4>Education</h4>
-            <p>
-              BA in English, Brigham Young University–Idaho ·
-              Expected April 2028 · GPA 3.969
-            </p>
-
-            <h4>Skills and tools</h4>
-            <p>
-              Technical writing, information architecture, content auditing,
-              copyediting, accessibility review, and subject-matter expert
-              collaboration. Git, GitHub, Markdown, Google Workspace,
-              Microsoft Office, ChatGPT, Gemini, and Copilot.
-            </p>
+          <div class="actions">
+            <a class="button" href="./anderson-cullen-resume.pdf" download>
+              Download résumé (PDF)
+            </a>
+            <button hidden class="button" type="button" id="print-resume">
+              Print web résumé
+            </button>
           </div>
+
+          <h4>Technical Copywriter · BYU–Idaho University Communications</h4>
+          <p class="meta">April 2026–present</p>
+          <ul>
+            <li>Wrote an 88-page AI training manual and built three Gemini tools used by the copywriting team.</li>
+            <li>Audited and copyedited 40+ resource articles, identifying information gaps and recommending navigation changes.</li>
+            <li>Researched and wrote 80+ academic web pages for student onboarding and career planning.</li>
+            <li>Applied accessibility and quality standards across 300+ web assets.</li>
+          </ul>
+
+          <h4>Teaching Assistant · BYU–Idaho, Political Theory</h4>
+          <p class="meta">September–December 2025</p>
+          <ul>
+            <li>Led weekly study groups for 20+ students and evaluated 60+ essays for clarity, structure, and argument.</li>
+            <li>Reviewed course materials for accessibility, consistency, and organization.</li>
+          </ul>
+
+          <h4>Education</h4>
+          <p>
+            BA in English, Brigham Young University–Idaho ·
+            Expected April 2028 · GPA 3.969
+          </p>
+
+          <h4>Skills and tools</h4>
+          <p>
+            Technical writing, information architecture, content auditing,
+            copyediting, accessibility review, and subject-matter expert
+            collaboration. Git, GitHub, Markdown, Google Workspace,
+            Microsoft Office, ChatGPT, Gemini, and Copilot.
+          </p>
         </div>
       </div>
     </section>
@@ -527,7 +657,44 @@
       </div>
     </section>
 
-    <!-- Playground belongs here, after Contact. Add paintings and essays when ready. -->
+    <section class="band" id="playground" aria-labelledby="playground-heading">
+      <div class="shell">
+        <h2 class="label" id="playground-heading">Playground</h2>
+
+        <p class="lead">
+          A looser space for my paintings, essays, and personal experiments.
+        </p>
+
+        <div class="playground">
+          <details class="play-card">
+            <summary>
+              <span class="meta">Visual</span>
+              <span class="play-title">Paintings</span>
+            </summary>
+            <p>Paintings and sketches will appear here.</p>
+            <!-- Replace the paragraph above with artwork, alt text, and captions. -->
+          </details>
+
+          <details class="play-card">
+            <summary>
+              <span class="meta">Writing</span>
+              <span class="play-title">Essays</span>
+            </summary>
+            <p>Personal essays will appear here.</p>
+            <!-- Replace the paragraph above with essay titles, excerpts, and links. -->
+          </details>
+
+          <details class="play-card">
+            <summary>
+              <span class="meta">Experiments</span>
+              <span class="play-title">Other work</span>
+            </summary>
+            <p>Experiments and notes will appear here.</p>
+            <!-- Replace the paragraph above with your personal projects. -->
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="shell">
@@ -536,7 +703,7 @@
   </footer>
 
   <script>
-    // The PDF links work directly. This script only controls résumé printing.
+    // Downloads use ordinary PDF links. Only the print button needs JavaScript.
     const printButton = document.getElementById('print-resume');
     printButton.hidden = false;
 
