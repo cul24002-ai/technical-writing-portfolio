@@ -1,0 +1,1351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Anderson Cullen’s technical writing portfolio. Explore an AI training manual, ten selected Major Discovery blogs, and a case study on search-informed content strategy.">
+  <title>Anderson Cullen — Technical Content Writer</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --black: #000000;
+      --ink: #efefe6;
+      --body: #cacac2;
+      --muted: #a5a59d;
+      --blue: #7389ae;
+      --copper: #917f50;
+      --green: #243119;
+      --line: #30312e;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+    }
+
+    body {
+      margin: 0;
+      background: var(--black);
+      color: var(--ink);
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+
+    .shell {
+      width: min(1120px, 90%);
+      margin-inline: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-color: var(--blue);
+      text-underline-offset: .24em;
+    }
+
+    a:hover { text-decoration-color: currentColor; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    [hidden] { display: none !important; }
+
+    .skip {
+      position: absolute;
+      top: -6rem;
+      left: 1rem;
+      z-index: 3;
+      padding: .6rem 1rem;
+      background: var(--black);
+    }
+
+    .skip:focus { top: .5rem; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      border-bottom: 1px solid var(--line);
+      background: rgb(0 0 0 / 92%);
+      backdrop-filter: blur(14px);
+    }
+
+    nav, .links, .actions, footer {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .75rem 1.4rem;
+    }
+
+    nav, footer { justify-content: space-between; padding-block: 1rem; }
+    nav a, footer a { text-decoration: none; }
+    nav a:hover, footer a:hover { text-decoration: underline; }
+    .mark { font-weight: 750; letter-spacing: .08em; }
+    .links, footer { color: var(--muted); font-size: .94rem; }
+
+    .hero {
+      background:
+        radial-gradient(ellipse at 84% 30%, #7389ae35, transparent 38%),
+        radial-gradient(ellipse at 96% 100%, var(--green), transparent 31%);
+    }
+
+    .hero .shell { padding-block: clamp(3.5rem, 9vw, 8rem); }
+
+    .label {
+      margin: 0 0 1.2rem;
+      color: var(--copper);
+      font: 700 .94rem/1.5 system-ui, sans-serif;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    h1, .title {
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      letter-spacing: -.055em;
+    }
+
+    h1 { margin: 0; font-size: clamp(3.6rem, 11vw, 9.5rem); line-height: .9; }
+    .title { margin: 0; font-size: clamp(2.1rem, 5vw, 4rem); line-height: 1.06; }
+    h3, h4 { margin: 1.8rem 0 .4rem; line-height: 1.3; }
+    h4 { font-size: 1.15rem; }
+
+    p, li { max-width: 70ch; color: var(--body); }
+    p { margin: .6rem 0 1rem; }
+    ul, ol { padding-left: 1.4rem; }
+    li + li { margin-top: .65rem; }
+    li strong { color: var(--ink); }
+
+    .lead {
+      max-width: 52ch;
+      margin-block: 1.3rem;
+      font-size: clamp(1.08rem, 2vw, 1.32rem);
+    }
+
+    .meta { color: var(--muted); font-size: .94rem; }
+    .actions { margin-top: 1.3rem; }
+
+    .button {
+      display: inline-block;
+      padding: .55rem 1rem;
+      border: 1px solid var(--ink);
+      border-radius: 2rem;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button:hover, .primary { background: var(--ink); color: var(--black); }
+    .primary:hover { background: #d1d9e6; }
+
+    .band {
+      border-top: 1px solid var(--line);
+      padding-block: clamp(3rem, 7vw, 6rem);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr);
+      gap: 2rem;
+    }
+
+    .work-list > article + article { margin-top: clamp(3rem, 6vw, 5rem); }
+
+    .case-details {
+      margin-top: 1.3rem;
+      border-block: 1px solid var(--line);
+    }
+
+    summary {
+      cursor: pointer;
+      padding: .9rem .2rem;
+      font-weight: 650;
+    }
+
+    summary:hover { color: #b3c5df; }
+    .case-details[open] { padding-bottom: 1.4rem; }
+
+    .case-close,
+    .case-details[open] > summary .case-read { display: none; }
+
+    .case-details[open] > summary .case-close { display: inline; }
+
+    .blog-list {
+      margin-top: .25rem;
+      padding-left: clamp(.65rem, 2vw, 1.5rem);
+      border-left: 1px solid var(--line);
+    }
+
+    .blog-entry { border-top: 1px solid var(--line); }
+    .blog-entry > summary { padding-block: 1.1rem; }
+
+    .blog-caption {
+      display: block;
+      max-width: 68ch;
+      margin-top: .35rem;
+      color: var(--body);
+      font-size: .95rem;
+      font-weight: 400;
+      line-height: 1.55;
+    }
+
+    .blog-body { padding: 0 .2rem 1rem; }
+    .blog-body > :first-child { margin-top: 0; }
+
+    blockquote {
+      margin: .6rem 0 1.5rem;
+      padding: .3rem 1.25rem;
+      border-left: 3px solid var(--blue);
+      background: #101319;
+    }
+
+    blockquote p { color: var(--ink); }
+
+    .rankings {
+      width: min(100%, 38rem);
+      margin-block: 1.2rem;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rankings caption {
+      margin-bottom: .5rem;
+      color: var(--muted);
+      text-align: left;
+      font-size: .94rem;
+    }
+
+    .rankings th, .rankings td {
+      padding: .65rem .4rem;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+    }
+
+    .rankings th:first-child { text-align: left; }
+    .rankings tbody th { font-weight: 400; }
+
+    .playground {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .play-card {
+      padding: 0 1.25rem;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, #7389ae29, #090a09);
+    }
+
+    .play-card:nth-child(2) {
+      background: linear-gradient(135deg, #917f5038, #090a09);
+    }
+
+    .play-card:nth-child(3) {
+      background: linear-gradient(135deg, #243119aa, #090a09);
+    }
+
+    .play-card summary { min-height: 10rem; padding-block: 1.25rem; }
+    .play-title { display: block; margin-top: 2rem; font: 2rem/1.15 Georgia, serif; }
+    .play-card p { margin-bottom: 1.25rem; }
+    footer { border-top: 1px solid var(--line); }
+
+    @media (max-width: 700px) {
+      header { position: static; }
+      html { scroll-padding-top: 1rem; }
+      nav { align-items: baseline; }
+      .links { gap: .35rem 1rem; }
+      .links a { padding-block: .3rem; }
+      .grid, .playground { grid-template-columns: 1fr; }
+      .grid { gap: .2rem; }
+      .play-card summary { min-height: 8rem; }
+      .play-title { margin-top: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    @media print {
+      body.print-resume {
+        background: white;
+        color: black;
+        font: 11pt/1.35 Georgia, serif;
+      }
+
+      .print-resume header,
+      .print-resume footer,
+      .print-resume .skip,
+      .print-resume main > :not(#resume),
+      .print-resume #resume .actions,
+      .print-resume #resume .label {
+        display: none;
+      }
+
+      .print-resume #resume { border: 0; padding: 0; }
+      .print-resume #resume .grid { display: block; width: 100%; }
+
+      .print-resume #resume p,
+      .print-resume #resume li,
+      .print-resume #resume .title {
+        color: black;
+        max-width: none;
+      }
+
+      .print-resume #resume h3 { margin: 0; font-size: 22pt; }
+      .print-resume #resume h4 { break-after: avoid; margin-top: 1rem; }
+      .print-resume #resume a { color: black; text-decoration: none; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <nav class="shell" aria-label="Main navigation">
+      <a class="mark" href="#top" aria-label="Anderson Cullen, home">AC</a>
+      <div class="links">
+        <a href="#top">Home</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#resume">Résumé</a>
+        <a href="#contact">Contact</a>
+        <a href="#playground">Playground</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="name">
+      <div class="shell">
+        <p class="label">Technical Content Writer</p>
+        <h1 id="name">Anderson<br>Cullen.</h1>
+        <p class="lead">
+          I turn complex information into clear training, documentation, and web
+          content that helps people make confident decisions.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#work">View selected work ↓</a>
+          <a href="#resume">View résumé</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="work" aria-labelledby="work-heading">
+      <div class="shell grid">
+        <h2 class="label" id="work-heading">Selected work</h2>
+
+        <div class="work-list">
+
+          <!-- Project 1: AI training manual -->
+
+          <article id="ai-training-case-study" aria-labelledby="manual-title">
+            <h3 class="title" id="manual-title">AI Training for Copywriters</h3>
+
+            <p class="lead">
+              I designed three Gemini tools for research, audience review, and
+              style checks, then wrote the accompanying 88-page training manual.
+              The project has completed review and is being handed off for
+              conversion into training modules.
+            </p>
+
+            <p class="meta">BYU–Idaho University Communications · Technical Copywriter</p>
+
+            <details class="case-details">
+              <summary>
+                <span class="case-read">Read the manual case study</span>
+                <span class="case-close">Close the manual case study</span>
+              </summary>
+
+              <h4>The brief</h4>
+              <p>
+                The assignment began with an eight-point outline, a
+                prompt-engineering presentation, and a key-takeaways document.
+                I expanded those materials into a practical training manual that
+                explains how generative AI can support the university’s
+                copywriting process without replacing writer judgment.
+              </p>
+              <p>
+                The documentation needed to connect technical concepts with
+                everyday writing decisions. When should a copywriter use AI?
+                What context does the tool need? How should the writer evaluate
+                its output, and which decisions remain the writer’s responsibility?
+              </p>
+
+              <h4>Building the learning path</h4>
+              <p>
+                I organized the manual into five main sections. The first three
+                give writers the background to decide whether a tool is
+                appropriate. The final two walk them through using it on a
+                writing assignment.
+              </p>
+
+              <ol>
+                <li>
+                  <strong>Copywriting in the Age of AI.</strong>
+                  Introduces generative AI through decisions university
+                  copywriters face. A model can suggest wording or research
+                  leads, but its output can contain bias, unsupported claims,
+                  or fabricated sources. The writer remains responsible for
+                  what reaches the reader.
+                </li>
+                <li>
+                  <strong>The Basic Features of AI.</strong>
+                  Explains features writers encounter in their tools, including
+                  file uploads, search, and reusable assistants. Writers learn
+                  how to choose a feature based on what their assignment requires.
+                </li>
+                <li>
+                  <strong>Personal Accountability &amp; AI.</strong>
+                  Covers data privacy, attribution, copyright, and research
+                  integrity. It asks writers to consider what information they
+                  can share with a tool and what evidence they need before
+                  using a claim in university copy.
+                </li>
+                <li>
+                  <strong>AI Prompt Engineering for Copywriters.</strong>
+                  Starts with problem decomposition, then introduces prompt
+                  design and iterative refinement. Worked examples show how a
+                  broad request becomes a specific instruction as the writer
+                  defines the goal, format, style, role, context, and examples.
+                </li>
+                <li>
+                  <strong>How to Find, Challenge, and Inspect With AI.</strong>
+                  Connects the earlier lessons to finding potential sources,
+                  challenging assumptions about an audience, and inspecting
+                  copy against a style reference. Each workflow has a
+                  corresponding Gemini tool.
+                </li>
+              </ol>
+
+              <p>
+                The 88-page manual also includes platform guides for ChatGPT
+                Edu, Google Gemini, and Microsoft Copilot, along with tool
+                instructions and references. Writers can return to those guides
+                when they need help with a particular platform or workflow.
+              </p>
+
+              <h4>Making guidance actionable</h4>
+              <p>
+                I used a campus newsletter invitation to teach problem
+                decomposition. The writer has been asked to make the invitation
+                welcoming to a multicultural audience while following the
+                university style guide. “Revise the newsletter” sounds like one
+                task. In practice, the writer needs to research unfamiliar
+                terms, consider what readers may already know, revise the
+                invitation, and check the result against the guide.
+              </p>
+              <p>
+                I placed that example before the lesson on prompting. Once the
+                writer identifies which decision needs support, they can give a
+                tool a specific job and decide how to evaluate its answer.
+              </p>
+
+              <ul>
+                <li>
+                  <strong>Find.</strong> Locate potential sources. The copywriter
+                  opens each source, reads it in context, and decides what it supports.
+                </li>
+                <li>
+                  <strong>Challenge.</strong> Examine where a particular reader
+                  might find the invitation confusing or unconvincing. The
+                  copywriter decides which concerns warrant a revision or a
+                  conversation with readers.
+                </li>
+                <li>
+                  <strong>Inspect.</strong> Flag wording that may conflict with
+                  the university style guide. The copywriter checks the cited
+                  guidance before making an edit.
+                </li>
+              </ul>
+
+              <div id="writing-sample">
+                <h4>From the manual</h4>
+                <p class="meta">Anderson Cullen · AI Training for Copywriters · Selected passages</p>
+
+                <p><strong>Defining problem decomposition, page 24</strong></p>
+                <blockquote>
+                  <p>
+                    Problem decomposition is the process of dividing a task into
+                    multiple smaller, manageable steps. Decomposition makes
+                    challenging tasks easier, allowing each step to be understood,
+                    tested, and solved individually.
+                  </p>
+                </blockquote>
+
+                <p><strong>Applying it to the newsletter, page 25</strong></p>
+                <blockquote>
+                  <p>
+                    The copywriter begins to define the requirements for each
+                    component while also developing a stricter standard. Writing
+                    for a multicultural audience will first require research, then
+                    testing and revising the language for readability and
+                    inclusiveness. After copyediting, the newsletter should be
+                    completely polished, adhering to the BYU-Idaho writing style
+                    guide. The copywriter notices that BYU-Idaho's writing style
+                    guide may clash with some inclusive language practices and
+                    create unintended confusion.
+                  </p>
+                </blockquote>
+
+                <p><strong>Explaining how Jaques uses a reader persona, page 59</strong></p>
+                <blockquote>
+                  <p>
+                    Why it works: Jaques treats the persona as an analytical lens
+                    rather than an objective authority or substitute for real
+                    audience research. It bases its feedback on the submitted copy
+                    and context, describes audience reactions as possibilities
+                    rather than facts, and does not rewrite the copy or make
+                    decisions for the copywriter. This allows copywriters to test
+                    their assumptions while keeping revision and final judgment
+                    in human hands.
+                  </p>
+                </blockquote>
+
+                <a href="./anderson-cullen-writing-sample.pdf" download>
+                  Download the manual excerpts (PDF)
+                </a>
+              </div>
+
+              <h4>The tools my team uses</h4>
+              <ul>
+                <li>
+                  <a href="https://gemini.google.com/gem/1Rm7JIgKxiOFT2zromEYp-HLsHMxdLjp5?usp=sharing"
+                     target="_blank" rel="noopener noreferrer">Fishing Pole</a>
+                  finds potential sources. The writer opens each source, checks
+                  what it supports, and decides whether to cite it.
+                </li>
+                <li>
+                  <a href="https://gemini.google.com/gem/1U3yGMRS5xIPNgCj0l4QQbDNInxRbp80L?usp=sharing"
+                     target="_blank" rel="noopener noreferrer">Jaques</a>
+                  flags places where a specified reader might get confused or
+                  lose trust. The writer decides which concerns merit revision
+                  or testing with readers.
+                </li>
+                <li>
+                  <a href="https://gemini.google.com/gem/1nXHF-i9BIhEiTMa2f3ebwOtGDLsfnsit?usp=sharing"
+                     target="_blank" rel="noopener noreferrer">Quibbler</a>
+                  checks copy against a supplied university style reference. The
+                  writer checks each finding against the guidance before editing.
+                </li>
+              </ul>
+
+              <h4>Handoff and outcome</h4>
+              <p>
+                My final deliverables were the manual, three working tools, and a
+                project handoff report. The report maps the material and
+                identifies the production work ahead for the team developing
+                the training modules. The copywriting team has already begun
+                using the tools in its editorial work.
+              </p>
+            </details>
+          </article>
+
+          <!-- Project 2: Major Discovery blog collection -->
+
+          <article id="major-discovery-blogs" aria-labelledby="major-discovery-blogs-title">
+            <h3 class="title" id="major-discovery-blogs-title">Major Discovery Blogs</h3>
+
+            <p class="lead">
+              I independently researched, wrote, and published more than 80
+              articles for BYU–Idaho’s Major Discovery pages. I wrote for
+              students deciding what to study—some exploring a field, some
+              considering a career, and others comparing similar degrees.
+            </p>
+
+            <p>
+              My contribution also included revising the university website.
+              Across more than 300 web assets, I applied accessibility and quality
+              standards, maintained consistent structure, revised sentences into
+              active voice, and edited for readability.
+            </p>
+
+            <p class="meta">
+              BYU–Idaho University Communications · Research, writing, and web content revision
+            </p>
+
+            <p>
+                I selected these ten articles as representative examples of my
+                Major Discovery work. Each entry pairs an excerpt with the
+                research and writing decisions behind it.
+            </p>
+
+            <details class="case-details">
+              <summary>
+                <span class="case-read">Explore my ten selected blogs</span>
+                <span class="case-close">Close the blog collection</span>
+              </summary>
+
+              <div class="blog-list">
+
+                <!-- 1. Combustion engines -->
+
+                <details class="blog-entry" id="future-of-combustion-engines">
+                  <summary>
+                    Future of Combustion Engines
+                    <span class="blog-caption">
+                      What can a gasoline engine still teach an engineering student
+                      in an age of electric cars? Follow the question from a hybrid
+                      powertrain to the timing of two fuels inside a cylinder.
+                    </span>
+                  </summary>
+
+                  <div class="blog-body">
+                    <p class="lead">
+                      If cars are going electric, what is there left to study about
+                      combustion engines? I used that question to introduce students
+                      exploring university majors to the engineering behind hybrid
+                      vehicles, engine efficiency, and alternative fuels.
+                    </p>
+                    <p class="meta">University Major Discovery · Student-facing blog · Writer</p>
+
+                    <h4>Writing for a student exploring a major</h4>
+                    <p>
+                      Readers could recognize the debate over electric vehicles
+                      without knowing how an engine works. I started with that
+                      familiar debate, then narrowed the discussion to choices an
+                      engineer can make. Can an electric motor share the work? How
+                      much of the fuel’s energy becomes useful motion? What changes
+                      when the fuel itself changes?
+                    </p>
+
+                    <h4>Turning a technical term into a sequence</h4>
+                    <p>
+                      One challenge was explaining reactivity-controlled compression
+                      ignition to someone encountering the term for the first time.
+                      I named two familiar fuels and described when each enters the
+                      engine. The words “early” and “later” give the reader a sequence
+                      to picture. That sequence gives the acronym RCCI something
+                      concrete to refer back to.
+                    </p>
+
+                    <p class="meta">
+                      From “The Thermal Breakthrough” · ICE means internal combustion engine
+                    </p>
+                    <blockquote>
+                      <p>
+                        Reactivity-Controlled Compression Ignition (RCCI) is an ICE
+                        mode that uses two types of fuel for combustion. A less
+                        reactive fuel, such as gasoline, is added early and mixed
+                        with air. A more reactive fuel, such as diesel, is injected
+                        later.
+                      </p>
+                    </blockquote>
+
+                    <h4>How the article fits the page</h4>
+                    <p>
+                      The blog moves from a whole vehicle in “Hybrid Engines” to
+                      events inside a cylinder in “The Thermal Breakthrough.” The
+                      final section, “Eco-Friendly Fuels,” widens the view again to
+                      hydrogen, synthetic fuels, and biofuels. A student can follow
+                      one question about cars into several areas of study, from
+                      mechanical design to fuel chemistry.
+                    </p>
+                  </div>
+                </details>
+
+                <!-- 2. Economics -->
+
+                <details class="blog-entry" id="what-is-the-economy">
+                  <summary>
+                    What is the Economy?
+                    <span class="blog-caption">
+                      A piece of land could become a farm, a hospital, or a parking
+                      lot. An hour could go to studying, working, or sleeping.
+                      These everyday choices introduce scarcity and the questions
+                      economists study.
+                    </span>
+                  </summary>
+
+                  <div class="blog-body">
+                    <p class="meta"><time datetime="2026-08-04">August 4, 2026</time> · Economics</p>
+
+                    <h4>Giving an abstract definition a familiar scale</h4>
+                    <p>
+                      A reader can use the word “economy” every day and still wonder
+                      what an economics student actually studies. I introduced
+                      scarcity through two decisions a reader could picture. First,
+                      what should a community do with a piece of land? Then, what
+                      should a student do with an hour?
+                    </p>
+
+                    <p class="meta">From “Understanding Economic Science”</p>
+                    <blockquote>
+                      <p>
+                        A piece of land can be used for a farm, a hospital, or a
+                        parking lot. A student can use an hour to study, work, or sleep.
+                      </p>
+                    </blockquote>
+
+                    <h4>Connecting the example to the major</h4>
+                    <p>
+                      The same constraint holds in both examples: choosing one use
+                      means giving up another. With that idea in place, I could
+                      introduce the decisions businesses, governments, and consumers
+                      make, then explain why an economics major uses models and data
+                      to study those choices.
+                    </p>
+                  </div>
+                </details>
+
+                <!-- 3. Data science -->
+
+                <details class="blog-entry" id="ai-and-data-science-jobs">
+                  <summary>
+                    Will AI Take Over Data Science Jobs?
+                    <span class="blog-caption">
+                      For a student weighing a first job in data science, which
+                      parts of the work are changing? This article looks at
+                      cleaning datasets, checking code, interpreting results, and
+                      explaining a finding to someone who needs to act on it.
+                    </span>
+                  </summary>
+
+                  <div class="blog-body">
+                    <p class="meta"><time datetime="2026-08-21">August 21, 2026</time> · Data science</p>
+
+                    <h4>Answering the question behind a career concern</h4>
+                    <p>
+                      A prospective major worried about finding a first job needs
+                      more than a prediction about AI. I broke the occupation into
+                      tasks a graduate might encounter. Cleaning a dataset, checking
+                      a script, interpreting a result, and explaining it to a
+                      stakeholder each call for different kinds of judgment.
+                    </p>
+
+                    <p class="meta">From “Human-AI Collaboration”</p>
+                    <blockquote>
+                      <p>
+                        They can identify the right problem to solve and handle
+                        unexpected or messy datasets that AI might not be able to
+                        understand.
+                      </p>
+                    </blockquote>
+
+                    <h4>Writing about an uncertain outlook</h4>
+                    <p>
+                      I linked the discussion of employment to the Bureau of Labor
+                      Statistics and included its work on the limits of AI-related
+                      projections. That gave the ending two jobs: acknowledge what
+                      a forecast can tell students and identify skills they can
+                      practice now, including interpreting data and explaining
+                      their findings.
+                    </p>
+                  </div>
+                </details>
+
+                <!-- 4. Computational physics -->
+
+                <details class="blog-entry" id="coding-computers-and-physics">
+                  <summary>
+                    Coding, Computers, and Physics
+                    <span class="blog-caption">
+                      Tracking heat through an aircraft wing gives a physics
+                      student a reason to learn to code. Explore how numerical
+                      simulations turn physical laws into questions a computer
+                      can help answer.
+                    </span>
+                  </summary>
+
+                  <div class="blog-body">
+                    <p class="meta"><time datetime="2026-08-21">August 21, 2026</time> · Computational physics</p>
+
+                    <h4>Showing why a physicist writes code</h4>
+                    <p>
+                      A student drawn to physics might hesitate over the programming
+                      requirement. I introduced numerical simulation through the
+                      questions it lets a physicist investigate. A reader can
+                      picture heat spreading through a wing before they know how
+                      to write a program that models it.
+                    </p>
+
+                    <p class="meta">From “Coding as a Scientific Tool”</p>
+                    <blockquote>
+                      <p>
+                        A single script can approximate the movement of thousands
+                        of interacting gravitational bodies or track heat
+                        distribution through an aircraft wing.
+                      </p>
+                    </blockquote>
+
+                    <h4>Giving the reader a next step</h4>
+                    <p>
+                      After establishing the purpose of the code, I separated the
+                      learning curve into skills: breaking a problem into steps,
+                      finding errors, and turning numerical output into a graph.
+                      The article closes with tutoring, mentoring, and code-review
+                      resources for a student who wants help getting started.
+                    </p>
+                  </div>
+                </details>
+
+                <!-- 5. History education -->
+
+                <details class="blog-entry" id="controversy-in-the-classroom">
+                  <summary>
+                    Controversy in the Classroom
+                    <span class="blog-caption">
+                      A history discussion gets heated. What can the teacher do
+                      next? Six principles of brave space become classroom
+                      practices, from sharing an unresolved question to pausing
+                      before responding.
+                    </span>
+                  </summary>
+
+                  <div class="blog-body">
+                    <p class="meta">History education</p>
+
+                    <h4>Writing for the person leading the discussion</h4>
+                    <p>
+                      I asked a history education student to imagine standing at
+                      the front of a classroom when a discussion becomes difficult.
+                      That point of view shaped the article. Each principle needed
+                      to give the future teacher something they could actually say
+                      or do.
+                    </p>
+
+                    <p class="meta">From “Building a Brave Classroom”</p>
+                    <blockquote>
+                      <p>
+                        You model vulnerability by sharing questions you don’t
+                        fully understand.
+                      </p>
+                    </blockquote>
+
+                    <h4>Turning a framework into classroom practice</h4>
+                    <p>
+                      I organized the article around Victoria D. Stubbs’s six
+                      pillars of brave space. For each pillar, I paired a short
+                      definition with an example of teacher behavior. Sharing an
+                      unresolved question models vulnerability. Pausing before
+                      responding gives mindfulness a recognizable place in a
+                      heated conversation.
+                    </p>
+                  </div>
+                </details>
+
+                <!-- 6. Supply chain -->
+
+                <details class="blog-entry" id="what-is-supply-chain">
+                  <summary>
+                    What is Supply Chain?
+                    <span class="blog-caption">
+                      Follow milk from a dairy farm to a refrigerated shelf as
+                      cheese. Each handoff introduces a different supply chain
+                      decision about timing, temperature, transportation, or
+                      inventory.
+                    </span>
+                  </summary>
+
+                  <div class="blog-body">
+                    <p class="meta"><time datetime="2026-08-05">August 5, 2026</time> · Supply chain management</p>
+
+                    <h4>Following one product all the way to the customer</h4>
+                    <p>
+                      A definition can tell a student what a supply chain includes
+                      while leaving its individual steps hard to see. I followed
+                      milk from a dairy farm through its transformation into cheese
+                      and on to a refrigerated display. Keeping the product
+                      familiar gave readers room to learn unfamiliar terms such as
+                      “inbound logistics.”
+                    </p>
+
+                    <p class="meta">From “The Flow of the Supply Chain”</p>
+                    <blockquote>
+                      <p>
+                        The second link in the chain is the process of transporting
+                        milk from the dairy farm to a cheese-processing plant.
+                        This transportation process is delicate because carriers
+                        must preserve the milk, prevent bacterial growth, and
+                        prevent the loss of valuable material.
+                      </p>
+                    </blockquote>
+
+                    <h4>Moving from the product to the profession</h4>
+                    <p>
+                      By the time the cheese reaches the store, the reader has
+                      seen why temperature, timing, transport, and inventory
+                      matter. The degree section can then introduce the people
+                      responsible for coordinating those decisions. Each
+                      responsibility refers back to a step the student already
+                      understands.
+                    </p>
+                  </div>
+                </details>
+
+                <!-- 7. Manufacturing technology -->
+
+                <details class="blog-entry" id="manufacturing-technology-careers">
+                  <summary>
+                    Get Hired After Graduating in Manufacturing Technology
+                    <span class="blog-caption">
+                      Where could a graduate use skills in machining, robotics,
+                      or quality control? Compare the work behind aircraft
+                      components, vehicle parts, and medical devices before
+                      looking at potential employers.
+                    </span>
+                  </summary>
+
+                  <div class="blog-body">
+                    <p class="meta"><time datetime="2026-08-24">August 24, 2026</time> · Manufacturing technology</p>
+
+                    <h4>Helping students recognize where their skills fit</h4>
+                    <p>
+                      A list of employers tells a graduate where to look, but
+                      leaves another question open: what would I do there? I
+                      grouped the article by industry and described the work
+                      inside each one. In automotive manufacturing, I used the
+                      Bureau of Labor Statistics’ industry categories to locate
+                      the roles most directly connected to the degree.
+                    </p>
+
+                    <p class="meta">From “Automotive and Transportation Manufacturing”</p>
+                    <blockquote>
+                      <p>
+                        Among these, the strongest fit for manufacturing
+                        technology majors would be in production, where parts are
+                        manufactured in assembly plants. Wholesaling could also be
+                        a good fit if you want to work in supply chain coordination
+                        or operations.
+                      </p>
+                    </blockquote>
+
+                    <h4>Making a list of companies useful</h4>
+                    <p>
+                      Within transportation, I separated vehicle manufacturers,
+                      parts suppliers, and heavy-equipment manufacturers. That
+                      gives students another way to build a job search: start
+                      with an interest in tooling, automation, or assembly, then
+                      look for companies doing that work.
+                    </p>
+                  </div>
+                </details>
+
+                <!-- 8. Welding -->
+
+                <details class="blog-entry" id="students-guide-to-welding-degrees">
+                  <summary>
+                    Student's Guide to Welding Degrees
+                    <span class="blog-caption">
+                      Would you rather fabricate a structure, manage a shop, or
+                      program a robotic welding system? Compare three BYU–Idaho
+                      degrees by what students learn, how long they study, and
+                      the work each path prepares them to do.
+                    </span>
+                  </summary>
+
+                  <div class="blog-body">
+                    <p class="meta"><time datetime="2026-08-24">August 24, 2026</time> · Welding programs</p>
+
+                    <h4>Designing a guide around a choice</h4>
+                    <p>
+                      BYU–Idaho offers three welding programs with similar names.
+                      A student comparing them needs to see the differences in
+                      time commitment, day-to-day work, and career direction. I
+                      placed those details in a table before the longer program
+                      descriptions so readers could begin with the choice that
+                      mattered to them.
+                    </p>
+
+                    <p class="meta">From the comparison table, under “Career Outcomes”</p>
+                    <blockquote>
+                      <p>
+                        Run a welding business, manage project budgets, and lead
+                        shop teams.
+                      </p>
+                    </blockquote>
+
+                    <h4>Using the same questions across three paths</h4>
+                    <p>
+                      The quoted line describes welding technology management.
+                      Its verbs distinguish that path from fabricating a structure
+                      or programming a robotic welding system. I carried the
+                      comparison into the program profiles by explaining what
+                      each degree covers, where students focus their time, and
+                      who might find the work rewarding.
+                    </p>
+                  </div>
+                </details>
+
+                <!-- 9. Earth science -->
+
+                <details class="blog-entry" id="the-future-of-earth-science">
+                  <summary>
+                    The Future of Earth Science
+                    <span class="blog-caption">
+                      A city council needs to know whether a hillside is safe
+                      to build on. See how earth scientists use mapping, field
+                      evidence, and clear writing to help communities make
+                      decisions like this one.
+                    </span>
+                  </summary>
+
+                  <div class="blog-body">
+                    <p class="meta"><time datetime="2026-08-24">August 24, 2026</time> · Earth science</p>
+
+                    <h4>Showing what happens after a scientist gathers evidence</h4>
+                    <p>
+                      I connected tools such as mapping software, drones, and 3D
+                      models to decisions a community might face. A student can
+                      understand why someone studies a slope when they know who
+                      needs to decide whether it is safe to build there.
+                    </p>
+
+                    <p class="meta">From “Finding Success After Graduation”</p>
+                    <blockquote>
+                      <p>
+                        Writing a report for a city council explaining why an area
+                        is at risk for landslides.
+                      </p>
+                    </blockquote>
+
+                    <h4>Giving a career skill an audience</h4>
+                    <p>
+                      That example accompanies “Scientific Writing” in the skills
+                      list. Naming the city council gives the report a reader,
+                      and naming the landslide risk gives it a purpose. I used
+                      the same pattern for project coordination and mapping so
+                      students could picture what each skill looks like on the job.
+                    </p>
+                  </div>
+                </details>
+
+                <!-- 10. Public policy -->
+
+                <details class="blog-entry" id="students-career-guide-public-policy">
+                  <summary>
+                    Student's Career Guide for Public Policy
+                    <span class="blog-caption">
+                      Start with a job that interests you and work backward to
+                      the coursework. This guide maps eleven career paths, from
+                      legislative assistant to community development specialist,
+                      to suggested combinations of study.
+                    </span>
+                  </summary>
+
+                  <div class="blog-body">
+                    <p class="meta"><time datetime="2026-08-10">August 10, 2026</time> · Public policy and administration</p>
+
+                    <h4>Helping students work backward from a career</h4>
+                    <p>
+                      The flexibility of a public policy degree creates a
+                      practical question for a prospective student: how do I
+                      choose courses when the degree can lead in so many
+                      directions? I organized the guide around eleven career
+                      paths. Readers can start with a job that interests them,
+                      see a suggested module combination, and learn how the
+                      coursework connects to the work.
+                    </p>
+
+                    <p class="meta">From “Policy Analyst or Legislative Assistant”</p>
+                    <blockquote>
+                      <p>
+                        In this position, you research public issues, analyze
+                        data to see how laws affect the public, and write
+                        briefings to help politicians or executives make
+                        informed legislative choices.
+                      </p>
+                    </blockquote>
+
+                    <h4>Making eleven paths easy to compare</h4>
+                    <p>
+                      I repeated the labels “What it is” and “How the degree
+                      prepares you” across the profiles. A student deciding
+                      between legislative work and budget analysis can compare
+                      the responsibilities first, then compare the suggested
+                      coursework in politics and law with coursework in financial
+                      accounting and economics.
+                    </p>
+                  </div>
+                </details>
+
+              </div>
+            </details>
+          </article>
+
+          <!-- Project 3: Search strategy -->
+
+          <article id="major-discovery-search" aria-labelledby="major-discovery-title">
+            <h3 class="title" id="major-discovery-title">From search terms to page strategy</h3>
+
+            <p class="lead">
+              I wrote and expanded BYU–Idaho’s Major Discovery pages for automotive
+              technology, manufacturing engineering, and child development. I expanded
+              the pages with plain-language definitions, practical examples, and clearer
+              connections between each field and its related program.
+            </p>
+
+            <p class="meta">
+              BYU–Idaho University Communications · Academic web content · Technical Copywriter
+            </p>
+
+            <details class="case-details">
+              <summary>
+                <span class="case-read">Read the search visibility case study</span>
+                <span class="case-close">Close the search visibility case study</span>
+              </summary>
+
+              <p>
+                An internal SEMrush report recorded all three target terms moving
+                from positions 40–44 into the top three after the pages were
+                expanded:
+              </p>
+
+              <table class="rankings">
+                <caption>Google search positions recorded in the SEMrush report</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Search term</th>
+                    <th scope="col">Prior rank</th>
+                    <th scope="col">New rank</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">automotive technology</th>
+                    <td>40</td>
+                    <td>1</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">manufacturing engineering</th>
+                    <td>44</td>
+                    <td>1</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">child development</th>
+                    <td>40</td>
+                    <td>3</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <p>
+                The report records search visibility, not traffic or conversions. It
+                lists keywords and positions without identifying the ranking URL or
+                isolating the effect of content expansion. I use the results as evidence
+                of improved visibility—not as proof that writing alone caused the change.
+              </p>
+
+              <h4>The strategy began with the reader’s starting point</h4>
+              <p>
+                A student searching for “manufacturing engineering” already knows the
+                field’s name. A student searching for “what is a supply chain” may be
+                exploring the subject for the first time. Both readers may arrive on a
+                major page, but they need different openings.
+              </p>
+              <p>
+                That distinction shaped the content. I did not treat search terms as
+                phrases to insert mechanically. I used them to identify what readers
+                needed to understand first, then connected those answers to the academic
+                program.
+              </p>
+
+              <h4>Search language revealed opportunities beyond program names</h4>
+              <p>
+                The report showed strong performance for questions that introduce a
+                subject.
+              </p>
+              <p>
+                For example, “what is a supply chain” appeared as a new ranking at
+                position 17, with an average monthly search volume of 110,000. Related
+                phrases also appeared:
+              </p>
+              <ul>
+                <li>“what is supply chain” at position 14</li>
+                <li>“what is the definition of supply chain” at position 15</li>
+                <li>“supply chain definition” at position 29</li>
+              </ul>
+              <p>
+                That pattern suggests a clear content sequence: define the concept in
+                plain language, show how it works in an ordinary situation, and then
+                explain what someone studying or working in supply chain does.
+              </p>
+              <p>
+                The report showed a similar pattern for economy-related searches.
+                “Economy definition” moved from position 19 to a result recorded as
+                “1 (AI Overview),” while “definition of economy” moved from 24 to the
+                same result. The wording varied, but the underlying need was consistent:
+                readers wanted a clear explanation before exploring economics as a
+                field of study.
+              </p>
+
+              <h4>What the results changed about my writing</h4>
+              <p>
+                This project changed how I evaluate a page’s first paragraph. Before
+                writing, I ask what the search term assumes—and what it leaves
+                unexplained.
+              </p>
+              <p>
+                A program-name search may signal that a reader is ready to compare
+                coursework or career paths. A definition search signals that the reader
+                needs a foothold first. An effective major page should answer the
+                immediate question, establish authority through useful explanation, and
+                then give the reader a reason to continue toward the program.
+              </p>
+              <p>
+                That is the content-strategy lesson I took from the report: search data
+                can reveal not only what readers type, but where they are in the process
+                of understanding a subject. My job as a writer is to meet them there.
+              </p>
+
+              <p class="meta">
+                <em>Source: Internal SEMrush report, “SEO Search Rankings for Major
+                Pages,” shared with BYU–Idaho University Communications.</em>
+              </p>
+            </details>
+          </article>
+
+          <!-- Add the next completed project here. -->
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="about" aria-labelledby="about-heading">
+      <div class="shell grid">
+        <h2 class="label" id="about-heading">About</h2>
+        <div>
+          <p class="lead">
+            I am an English student and technical content writer at BYU–Idaho in
+            Rexburg, Idaho. I research unfamiliar subjects, collaborate with
+            subject-matter experts, and turn complex information into clear,
+            useful content. As a political theory teaching assistant, I also led
+            weekly study groups and helped students build stronger arguments.
+          </p>
+          <!-- Add your portrait here when ready. -->
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="resume" aria-labelledby="resume-heading">
+      <div class="shell grid">
+        <h2 class="label" id="resume-heading">Résumé</h2>
+        <div id="resume-document">
+          <h3 class="title">Anderson B. Cullen</h3>
+          <p>
+            Technical Content Writer · Rexburg, Idaho<br>
+            <a href="mailto:andersonbcullen3@gmail.com">andersonbcullen3@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/andercullen">linkedin.com/in/andercullen</a>
+          </p>
+
+          <div class="actions">
+            <a class="button" href="./anderson-cullen-resume.pdf" download>
+              Download résumé (PDF)
+            </a>
+            <button hidden class="button" type="button" id="print-resume">
+              Print web résumé
+            </button>
+          </div>
+
+          <h4>Technical Copywriter · BYU–Idaho University Communications</h4>
+          <p class="meta">April 2026–present</p>
+          <ul>
+            <li>Authored an 88-page AI training manual, built three Gemini tools, and prepared a handoff plan for future training modules.</li>
+            <li>Audited and copyedited 40+ resource articles, identifying information gaps and recommending navigation improvements.</li>
+            <li>Researched, wrote, and published 80+ academic web pages supporting student onboarding and career planning.</li>
+            <li>Applied accessibility, quality, and readability standards across 300+ web assets.</li>
+          </ul>
+
+          <h4>Teaching Assistant · BYU–Idaho, Political Theory</h4>
+          <p class="meta">September–December 2025</p>
+          <ul>
+            <li>Led weekly study groups for 20+ students and evaluated 60+ essays for clarity, structure, and argument.</li>
+            <li>Reviewed course materials for accessibility, consistency, and organization.</li>
+          </ul>
+
+          <h4>Education</h4>
+          <p>BA in English, Brigham Young University–Idaho · Expected April 2028 · GPA 3.969</p>
+
+          <h4>Skills and tools</h4>
+          <p>
+            Technical writing, documentation, information architecture, content
+            auditing, copyediting, accessibility review, SEO-informed content
+            strategy, and subject-matter expert collaboration. Git, GitHub,
+            Markdown, Google Workspace, Microsoft Office, ChatGPT, Gemini, and
+            Copilot.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="contact" aria-labelledby="contact-heading">
+      <div class="shell grid">
+        <h2 class="label" id="contact-heading">Contact</h2>
+        <div>
+          <p class="title">Get in touch.</p>
+          <p>
+            I’m open to technical writing, documentation, and content strategy
+            opportunities. The best way to reach me is by email.
+          </p>
+          <div class="actions">
+            <a href="mailto:andersonbcullen3@gmail.com">andersonbcullen3@gmail.com</a>
+            <a href="https://www.linkedin.com/in/andercullen"
+               target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/cul24002-ai/technical-writing-portfolio"
+               target="_blank" rel="noopener noreferrer">Website source</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="playground" aria-labelledby="playground-heading">
+      <div class="shell">
+        <h2 class="label" id="playground-heading">Playground</h2>
+        <p class="lead">A looser space for my paintings, essays, and personal experiments.</p>
+
+        <div class="playground">
+          <details class="play-card">
+            <summary>
+              <span class="meta">Visual</span>
+              <span class="play-title">Paintings</span>
+            </summary>
+            <p>Paintings and sketches will appear here.</p>
+            <!-- Replace the paragraph above with artwork, alt text, and captions. -->
+          </details>
+
+          <details class="play-card">
+            <summary>
+              <span class="meta">Writing</span>
+              <span class="play-title">Essays</span>
+            </summary>
+            <p>Personal essays will appear here.</p>
+            <!-- Replace the paragraph above with essay titles, excerpts, and links. -->
+          </details>
+
+          <details class="play-card">
+            <summary>
+              <span class="meta">Experiments</span>
+              <span class="play-title">Other work</span>
+            </summary>
+            <p>Experiments and notes will appear here.</p>
+            <!-- Replace the paragraph above with your personal projects. -->
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <span>© 2026 Anderson Cullen</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script>
+    // Downloads and expandable entries work with JavaScript disabled.
+    const printButton = document.getElementById('print-resume');
+    printButton.hidden = false;
+
+    printButton.addEventListener('click', () => {
+      document.body.classList.add('print-resume');
+      window.print();
+    });
+
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('print-resume');
+    });
+  </script>
+</body>
+</html>
