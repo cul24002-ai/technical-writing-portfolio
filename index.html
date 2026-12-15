@@ -90,6 +90,33 @@
 
     .hero .shell { padding-block: clamp(3.5rem, 9vw, 8rem); }
 
+    .snapshot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      margin-top: 2.5rem;
+      border-block: 1px solid var(--line);
+      background: var(--line);
+    }
+
+    .snapshot {
+      padding: 1.1rem 1rem 1.2rem;
+      background: var(--paper);
+    }
+
+    .snapshot strong {
+      display: block;
+      color: var(--ink);
+      font: 700 clamp(1.4rem, 3vw, 2.2rem)/1 Georgia, "Times New Roman", serif;
+    }
+
+    .snapshot span {
+      display: block;
+      margin-top: .35rem;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
     .label {
       margin: 0 0 1.2rem;
       color: var(--copper);
@@ -194,6 +221,32 @@
     .blog-body { padding: 0 .2rem 1rem; }
     .blog-body > :first-child { margin-top: 0; }
 
+    .writing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .writing-card {
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, #7389ae20, #090a09);
+    }
+
+    .writing-card h3 { margin-top: 0; }
+    .writing-card .meta { margin-bottom: 1rem; }
+    .writing-card .button { margin-top: .35rem; }
+
+    .before-after {
+      margin-top: 1.4rem;
+      padding: 1rem 1.1rem;
+      border-left: 2px solid var(--copper);
+      background: #7389ae14;
+    }
+
+    .before-after h4 { margin-top: 0; }
+    .before-after p:last-child { margin-bottom: 0; }
+
     .pdf-preview {
       margin-block: 1rem;
       border-block: 1px solid var(--line);
@@ -278,7 +331,8 @@
       nav { align-items: baseline; }
       .links { gap: .35rem 1rem; }
       .links a { padding-block: .3rem; }
-      .grid, .playground { grid-template-columns: 1fr; }
+      .snapshot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid, .playground, .writing-grid { grid-template-columns: 1fr; }
       .grid { gap: .2rem; }
       .play-card summary { min-height: 8rem; }
       .play-title { margin-top: 1rem; }
@@ -331,6 +385,7 @@
       <div class="links">
         <a href="#top">Home</a>
         <a href="#work">Work</a>
+        <a href="#writing">Writing</a>
         <a href="#about">About</a>
         <a href="#resume">Résumé</a>
         <a href="#contact">Contact</a>
@@ -352,6 +407,24 @@
           <a class="button primary" href="#work">View selected work ↓</a>
           <a href="#resume">View résumé</a>
         </div>
+        <div class="snapshot-grid" aria-label="Selected experience highlights">
+          <div class="snapshot">
+            <strong>88 pages</strong>
+            <span>AI training manual</span>
+          </div>
+          <div class="snapshot">
+            <strong>100+</strong>
+            <span>academic web pages</span>
+          </div>
+          <div class="snapshot">
+            <strong>26 guides</strong>
+            <span>consolidated from 47 entries</span>
+          </div>
+          <div class="snapshot">
+            <strong>300+</strong>
+            <span>web assets reviewed</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -367,14 +440,18 @@
             <h3 class="title" id="manual-title">AI Training for Copywriters</h3>
 
             <p class="lead">
-              I architected three versioned Gemini tools for research, audience
-              review, and style checks, then authored the accompanying 88-page
-              training manual backed by 63 cited sources. The project has
-              completed review and is being handed off for conversion into
-              training modules.
+              I authored an 88-page training manual for the six-person University
+              Communications Copywriting team, backed by 63 cited sources, and
+              architected three versioned Gemini tools for research, audience
+              review, and style checks. The tools are now being used by the team,
+              while the manual is being prepared for institutional review and
+              conversion into training modules; parts of the framework were also
+              adapted for the editing team.
             </p>
 
             <p class="meta">BYU–Idaho University Communications · Technical Copywriter</p>
+
+            <p class="meta"><strong>Demonstrates:</strong> training-document architecture, source synthesis, prompt and workflow design, responsible AI guidance, and editorial handoff.</p>
 
             <details class="case-details">
               <summary>
@@ -595,6 +672,8 @@
             <p class="meta">
               BYU–Idaho University Communications · Research, technical writing, and web content revision
             </p>
+
+            <p class="meta"><strong>Demonstrates:</strong> independent research, technical explanation, information architecture, audience awareness, readability, accessibility-minded review, and high-volume editing.</p>
 
             <p>
               I selected these fifteen articles as representative examples of my
@@ -1377,15 +1456,17 @@
             <h3 class="title" id="major-discovery-title">From search terms to page strategy</h3>
 
             <p class="lead">
-              I wrote and expanded BYU–Idaho’s Major Discovery pages for automotive
-              technology, manufacturing engineering, and child development. I expanded
-              the pages with plain-language definitions, practical examples, and clearer
-              connections between each field and its related program.
+              For this project, I researched, drafted, revised, and edited BYU–Idaho’s
+              Major Discovery pages for automotive technology, manufacturing engineering,
+              and child development. I added plain-language definitions, practical examples,
+              and clearer connections between each field and its related program.
             </p>
 
             <p class="meta">
               BYU–Idaho University Communications · Academic web content · Technical Copywriter
             </p>
+
+            <p class="meta"><strong>Demonstrates:</strong> keyword research, search-intent analysis, page structure, metadata, internal linking, and evidence-aware content evaluation.</p>
 
             <details class="case-details">
               <summary>
@@ -1519,6 +1600,8 @@
             <p class="meta">
               BYU–Idaho University Communications · Content audit, information architecture, and copyediting
             </p>
+
+            <p class="meta"><strong>Demonstrates:</strong> content auditing, consolidation, navigation design, audience routing, consistency, factual review, and editorial judgment.</p>
 
             <details class="case-details">
               <summary>
@@ -1671,16 +1754,78 @@
                 review and is currently queued for implementation on the
                 university website.
               </p>
-              
-              <p>
-                <a href="./ai_resource_library_ia_map.pdf" download>
-                  Download the information architecture map (PDF)
-                </a>
-              </p>
+              <div class="before-after">
+                <h4>Before and after</h4>
+                <p>
+                  <strong>Before:</strong> The original AI Skills &amp; Fluency page
+                  combined definitions, examples, and framework models in a long,
+                  mixed-audience resource. The broader library also contained
+                  overlapping pages, fragmented pilots, and unclear audience routing.
+                </p>
+                <p>
+                  <strong>After:</strong> I revised and restructured the library by
+                  clarifying audience and purpose, improving definitions and
+                  examples, standardizing structure and terminology, and routing
+                  related content into a more coherent set of canonical guides. I
+                  organized the revised materials into four navigation sections:
+                  Resources for Faculty, Resources for Everyone, Learning More, and
+                  Understanding AI.
+                </p>
+                <p>
+                  The revised package completed editorial review and is awaiting
+                  website implementation. The original page is the before-state;
+                  the three linked documents below are representative after-state
+                  artifacts.
+                </p>
+                <p>
+                  <strong>After-state artifacts:</strong>
+                  <a href="./ai-skills-and-fluency-revised.pdf" download>AI Skills &amp; Fluency</a>,
+                  <a href="./ai-best-practices.pdf" download>AI Best Practices</a>, and
+                  <a href="./five-d-ai-learning-module.pdf" download>The 5D AI Learning Module</a>.
+                </p>
+              </div>
             </details>
           </article>
 
           <!-- Add the next completed project here. -->
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="writing" aria-labelledby="writing-heading">
+      <div class="shell grid">
+        <h2 class="label" id="writing-heading">Writing samples</h2>
+        <div>
+          <p class="lead">
+            These academic essays show the research, close reading, argumentation,
+            and evidence-based analysis that support my technical communication work.
+          </p>
+
+          <div class="writing-grid">
+            <article class="writing-card">
+              <h3 class="title">Image in the Glass</h3>
+              <p class="meta">ENG 350 · Literary analysis</p>
+              <p>
+                A sustained reading of Cormac McCarthy’s <em>All the Pretty Horses</em>
+                through Baudrillard’s theory of hyperreality, tracing how imagery,
+                identity, and socially constructed reality shape the novel’s argument.
+              </p>
+              <p class="meta"><strong>Demonstrates:</strong> theoretical reasoning, close reading, source integration, and sustained argumentation.</p>
+              <a class="button" href="./image-in-the-glass.pdf" download>Download writing sample (PDF)</a>
+            </article>
+
+            <article class="writing-card">
+              <h3 class="title">The Misery of a Voice Unheard</h3>
+              <p class="meta">ENG 314 · Literary analysis</p>
+              <p>
+                An analysis of Anton Chekhov’s “Misery” that examines grief, isolation,
+                dehumanization, and social apathy through paradox, irony, imagery, and
+                the story’s unresolved ending.
+              </p>
+              <p class="meta"><strong>Demonstrates:</strong> rhetorical analysis, evidence use, paragraph structure, and nuanced interpretation.</p>
+              <a class="button" href="./misery-of-a-voice-unheard.pdf" download>Download writing sample (PDF)</a>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -1752,14 +1897,14 @@
           <p>
             Technical writing, instructional documentation, content outlining,
             audience-aware plain-language writing, information architecture,
-            content auditing, content organization, usability testing, and
+            content auditing, content organization, review feedback, and
             subject-matter expert collaboration.
           </p>
 
           <h4>Editing and quality review</h4>
           <p>
             Copyediting, substantive editing, accessibility review, readability
-            analysis using Flesch–Kincaid, usability feedback, and application
+            analysis using Flesch–Kincaid, review feedback, and application
             of Chicago and BYU–Idaho style guidance. Familiarity with APA and
             MLA conventions.
           </p>
