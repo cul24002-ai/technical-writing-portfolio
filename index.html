@@ -194,6 +194,25 @@
     .blog-body { padding: 0 .2rem 1rem; }
     .blog-body > :first-child { margin-top: 0; }
 
+    .pdf-preview {
+      margin-block: 1rem;
+      border-block: 1px solid var(--line);
+    }
+
+    .pdf-preview summary {
+      color: var(--ink);
+    }
+
+    .pdf-preview iframe {
+      display: block;
+      width: 100%;
+      height: 70vh;
+      min-height: 30rem;
+      margin-block: 1rem;
+      border: 1px solid var(--line);
+      background: white;
+    }
+
     blockquote {
       margin: .6rem 0 1.5rem;
       padding: .3rem 1.25rem;
@@ -281,6 +300,7 @@
       .print-resume .skip,
       .print-resume main > :not(#resume),
       .print-resume #resume .actions,
+      .print-resume #resume .pdf-preview,
       .print-resume #resume .label {
         display: none;
       }
@@ -1803,6 +1823,22 @@
 
   <script>
     // Downloads and expandable entries work with JavaScript disabled.
+    document.querySelectorAll('a[download][href$=".pdf"]').forEach((downloadLink) => {
+      const preview = document.createElement('details');
+      const summary = document.createElement('summary');
+      const frame = document.createElement('iframe');
+      const container = downloadLink.closest('p, .actions') || downloadLink.parentElement;
+
+      preview.className = 'pdf-preview';
+      summary.textContent = 'Preview PDF';
+      frame.src = `${downloadLink.getAttribute('href')}#view=FitH`;
+      frame.title = `Preview of ${downloadLink.textContent.trim().replace(/download|\(pdf\)/gi, '').trim()}`;
+      frame.loading = 'lazy';
+
+      preview.append(summary, frame);
+      container.parentElement.insertBefore(preview, container);
+    });
+
     const printButton = document.getElementById('print-resume');
     printButton.hidden = false;
 
